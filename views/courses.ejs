@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <title>All courses</title>
+
+    <h1>All courses</h1>
+
+    <h3>Title: <%= course.title %></h3>
+    <p>Description: <%= course.description %></p>
+    <p>
+      Instructor: <%if (course.instructor) { %> 
+        <%= course.instructor.name %> 
+        <% } else { %> 
+        No Instructor 
+        <% } %>
+    </p>
+
+    <a href="/courses/<%=course._id%>">View Course</a>
+
+    <form action="courses/delete/<%=course._id%>" method="post">
+      <button type="submit">Delete the course</button>
+    </form>
+  </body>
+</html>

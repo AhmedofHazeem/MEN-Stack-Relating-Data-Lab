@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Create a Course</h1>
+    <form action="/course" method="post">
+      <label>Course Title: </label>
+      <input name="title" type="text" />
+
+      <label>Description: </label>
+      <input name="description" type="text" />
+
+      <label>Instructor: </label>
+      <select name="instructor">
+        <% instructors.forEach((instructor) => {%>
+        <option value="<%= instructor._id %>"><%= instructor.name %></option>
+        <% }) %>
+      </select>
+
+      <button>Submit</button>
+    </form>
+  </body>
+</html>
